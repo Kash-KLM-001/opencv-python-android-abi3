@@ -25,18 +25,19 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Download wheels from GitHub Release
+      - name: Download wheel from GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p dist_upload
           TAG="${{ github.event.release.tag_name }}"
           if [ -z "$TAG" ]; then TAG="v4.10.0"; fi
-          echo "Downloading wheels from release $TAG"
-          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.whl" --dir dist_upload
+          echo "Downloading wheel from release $TAG"
+          # PyPI accepts the PEP 738 Android tag; plain linux_aarch64 tags are rejected by PyPI.
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "opencv_python_android-4.10.0-cp38-abi3-android_24_arm64_v8a.whl" --dir dist_upload
           ls -lh dist_upload/
 
-      - name: Check wheels
+      - name: Check wheel
         run: |
           python -m pip install --upgrade twine
           python -m twine check dist_upload/*.whl

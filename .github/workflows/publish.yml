@@ -28,7 +28,7 @@ jobs:
       - name: Select wheel
         run: |
           mkdir -p dist_upload
-          cp output/opencv_python_android-4.10.0-cp38-abi3-linux_aarch64.whl dist_upload/
+          cp output/opencv_python_android-4.10.0-cp38-abi3-android_24_arm64_v8a.whl dist_upload/
           python -m pip install --upgrade twine
           python -m twine check dist_upload/*.whl
 
